@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPL Auction Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= APP BAR + MENU ================= -->
+<header class="appbar">
+  <button class="icon-btn" id="btn-menu" aria-label="Open menu" title="Menu">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="appbar-title"><span class="gavel-ico">🔨</span> IPL AUCTION <b>2025</b></div>
+  <div class="appbar-status" id="appbar-status"></div>
+  <button class="icon-btn" id="btn-fullscreen" aria-label="Full screen" title="Full screen (F)">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+</header>
+
+<div class="drawer-scrim" id="drawer-scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Main menu">
+  <div class="drawer-head">
+    <div class="eyebrow">Menu</div>
+    <div class="drawer-team" id="drawer-team">No franchise selected</div>
+  </div>
+  <button class="nav-item" data-nav="home"><span>🏠</span>Home / new auction</button>
+  <button class="nav-item" data-nav="mp"><span>🌐</span>Play online with friends</button>
+  <button class="nav-item" data-nav="hall"><span>🏟️</span>Auction hall</button>
+  <button class="nav-item" data-nav="results"><span>🏆</span>Results</button>
+  <div class="nav-sep">Squads &amp; players</div>
+  <button class="nav-item" data-nav="mine"><span>👥</span>My squad</button>
+  <button class="nav-item" data-nav="all"><span>📋</span>All squads &amp; purses</button>
+  <button class="nav-item" data-nav="db"><span>🔎</span>Player database (577)</button>
+  <button class="nav-item" data-nav="sold"><span>✅</span>Sold players</button>
+  <button class="nav-item" data-nav="unsold"><span>❌</span>Unsold players</button>
+  <div class="nav-sep">Game</div>
+  <button class="nav-item" data-nav="photos"><span>📸</span>Player photos</button>
+  <button class="nav-item" data-nav="settings"><span>⚙️</span>Settings</button>
+  <button class="nav-item" data-nav="rules"><span>📖</span>Rules &amp; regulations</button>
+  <button class="nav-item" data-nav="fullscreen"><span>⛶</span>Full screen</button>
+</nav>
+
+<div class="sheet-wrap" id="sheet-wrap" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="sheet-title"></h3><button class="icon-btn" id="sheet-close" aria-label="Close">✕</button></div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </div>
+</div>
+<input type="file" id="photo-files" accept="image/*" multiple hidden>
+<input type="file" id="photo-folder" accept="image/*" webkitdirectory multiple hidden>
+<input type="file" id="photo-one" accept="image/*" hidden>
+
+<!-- ================= HOME ================= -->
+<section id="screen-home" class="screen active">
+  <div class="home-hero">
+    <div class="eyebrow">IPL 2025 Mega Auction · 577 players · official rules</div>
+    <h1>IPL AUCTION <span>GAME</span></h1>
+    <p class="sub">Build your squad in the real 2025 mega auction.</p>
+  </div>
+  <div class="mode-cards">
+    <button class="mode-card" id="mode-solo">
+      <span class="mc-ico">🏏</span><b>Play solo</b><small>You against 9 AI franchises</small>
+    </button>
+    <button class="mode-card" id="mode-online">
+      <span class="mc-ico">🌐</span><b>Play online</b><small>Host or join a room with friends</small>
+    </button>
+  </div>
+  <div class="home-links"><button class="link-btn" data-action="rules">📖 Rules</button><button class="link-btn" id="home-settings">⚙️ Settings</button></div>
+  <p class="fine">Fan-made simulator. Not affiliated with the BCCI or the IPL. Player ratings and base prices are game estimates.</p>
+</section>
+
+<!-- ================= TEAM PICK (solo) / ROOM (online) ================= -->
+<section id="screen-team" class="screen">
+  <div class="step-head">
+    <button class="btn ghost" id="btn-back-home">← Back</button>
+    <div><div class="eyebrow" id="team-eyebrow">Solo</div><h2 class="step-title" id="team-title">Choose your franchise</h2></div>
+  </div>
+  <div class="panel mp-panel" id="mp-panel" hidden></div>
+  <div id="team-grid" class="team-grid"></div>
+  <div class="home-actions">
+    <button id="btn-start" class="btn primary" disabled>Continue →</button>
+  </div>
+</section>
+
+<!-- ================= RETENTION ================= -->
+<section id="screen-retain" class="screen">
+  <header class="screen-head">
+    <div>
+      <div class="eyebrow">Step 1 · Retention deadline</div>
+      <h2>Retentions: IPL 2025 Mega Auction</h2>
+      <p class="sub">Your franchise's <b>official 2025 retentions</b> are pre-selected at their real prices. You can change them to anyone from your 2024 squad: up to 6 players, max 5 capped and 2 uncapped. Custom picks use the slab prices (₹18 / 14 / 11 / 18 / 14 Cr capped, ₹4 Cr uncapped). Every unused retention becomes a Right to Match (RTM) card.</p>
+    </div>
+    <div class="ret-summary" id="ret-summary"></div>
+  </header>
+  <div class="format-box">
+    <div class="eyebrow">Auction format</div>
+    <label><input type="radio" name="fmt" value="full" checked> <span><b>Every player goes under the hammer</b>: all 577 players, set by set in official order. Unsold players can return in the accelerated round.</span></label>
+    <label><input type="radio" name="fmt" value="official"> <span><b>Official 2025 format</b>: players 1–116 in order, then the accelerated auction, where franchises nominate the players they want.</span></label>
+  </div>
+  <div id="ret-list" class="ret-list"></div>
+  <div class="home-actions">
+    <button class="btn ghost" id="btn-ret-official">Reset to official 2025</button>
+    <button class="btn ghost" id="btn-ret-clear">Retain nobody</button>
+    <button class="btn primary" id="btn-ret-confirm">Confirm retentions →</button>
+  </div>
+</section>
+
+<!-- ================= RETENTION SUMMARY ================= -->
+<section id="screen-retsum" class="screen">
+  <header class="screen-head">
+    <div>
+      <div class="eyebrow">Step 2 · Retentions announced</div>
+      <h2>Purses going into the auction</h2>
+      <p class="sub" id="retsum-note"></p>
+    </div>
+  </header>
+  <div id="retsum-table" class="retsum"></div>
+  <div class="home-actions">
+    <button class="btn primary" id="btn-enter">Enter the auction hall →</button>
+  </div>
+</section>
+
+<!-- ================= AUCTION ================= -->
+<section id="screen-auction" class="screen">
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="set-pill" id="set-name">—</div>
+      <div class="lot-no" id="lot-no">Lot —</div>
+    </div>
+    <div class="tb-right">
+      <button class="chip" id="btn-pause">⏸ Pause</button>
+      <button class="chip" id="btn-speed" title="Auction speed">⏩ 1×</button>
+      <div class="chip-group" id="speed-group">
+        <button class="chip active" data-speed="1">1×</button>
+        <button class="chip" data-speed="2">2×</button>
+        <button class="chip" data-speed="4">4×</button>
+      </div>
+      <button class="chip active" id="btn-voice">🔊 Voice on</button>
+      <button class="chip" id="btn-sound">🔔 Sound on</button>
+      <button class="chip active" id="btn-music">🎵 Music on</button>
+      <button class="chip" id="btn-simset">⏭ Sim rest of set</button>
+      <button class="chip active" id="btn-mute" title="Voice, sound effects and music">🔊 Sound</button>
+      <button class="chip" data-action="rules">Rules</button>
+      <button class="chip" id="btn-fs-hall">⛶ Full screen</button>
+    </div>
+  </div>
+
+  <div class="hall3d" id="hall3d">
+    <div class="cam-modes" id="cam-modes">
+      <button class="chip active" data-cam="broadcast">🎥 Broadcast</button>
+      <button class="chip" data-cam="wide">Wide</button>
+      <button class="chip" data-cam="mine">My table</button>
+      <button class="chip" data-cam="free">Free look</button>
+      <button class="chip active" id="btn-fx">✨ Effects on</button>
+    </div>
+    <div class="hall-caption"><span class="cap-tag">AUCTIONEER</span><span id="hall-caption">Welcome to the auction.</span></div>
+    <button class="btn bid bid-float" id="btn-bid-3d" disabled>BID</button>
+    <button class="btn ghost moment-float" id="btn-moment-3d" disabled title="Need a moment (T)">⏱ Moment</button>
+    <div class="hall-fallback" id="hall-fallback">The 3D hall needs an internet connection to load the 3D engine (three.js). The game still works in 2D below.</div>
+  </div>
+
+  <div class="hall">
+    <!-- player card -->
+    <div class="panel player-panel hud">
+      <div class="player-card" id="player-card">
+        <div class="pc-top">
+          <div class="pc-avatar" id="pc-avatar">—</div>
+          <div class="pc-tags" id="pc-tags"></div>
+        </div>
+        <div class="pc-name" id="pc-name">Waiting…</div>
+        <div class="pc-meta" id="pc-meta"></div>
+        <div class="pc-stats" id="pc-stats"></div>
+        <div class="pc-base"><span>Base price</span><strong id="pc-base">—</strong></div>
+        <div class="pc-prev" id="pc-prev"></div>
+      </div>
+    </div>
+
+    <!-- stage -->
+    <div class="panel stage hud">
+      <div class="auctioneer">
+        <svg viewBox="0 0 120 120" class="auc-svg" aria-hidden="true">
+          <circle cx="60" cy="32" r="16" fill="var(--auc-skin)"/>
+          <path d="M44 26 q16 -18 32 0 q-4 -10 -16 -10 q-12 0 -16 10z" fill="var(--auc-hair)"/>
+          <path d="M30 96 q0 -36 30 -40 q30 4 30 40z" fill="var(--auc-suit)"/>
+          <path d="M55 56 l5 14 l5 -14z" fill="#fff"/>
+          <path d="M58 60 l2 18 l2 -18z" fill="var(--gold)"/>
+          <rect x="14" y="94" width="92" height="22" rx="3" fill="var(--podium)"/>
+          <rect x="40" y="99" width="40" height="12" rx="2" fill="var(--gold)" opacity=".85"/>
+          <g id="gavel" class="gavel">
+            <rect x="84" y="62" width="4" height="28" rx="2" fill="#8a5a2b" transform="rotate(-35 86 90)"/>
+            <rect x="88" y="54" width="20" height="10" rx="3" fill="#6b3f1a" transform="rotate(-35 86 90)"/>
+          </g>
+        </svg>
+        <div class="bubble" id="auc-bubble">Welcome to the auction.</div>
+      </div>
+
+      <div class="bidboard" id="bidboard">
+        <div class="bb-label">Current bid</div>
+        <div class="bb-amount" id="bb-amount">—</div>
+        <div class="bb-leader" id="bb-leader"><span class="paddle" id="bb-paddle"></span><span id="bb-leader-name">No bids yet</span></div>
+        <div class="stamp" id="stamp"></div>
+      </div>
+      <div class="bb-call" id="bb-call"></div>
+
+      <div class="controls">
+        <button class="btn bid" id="btn-bid" disabled>BID</button>
+        <button class="btn ghost" id="btn-pass" disabled>Not interested</button>
+        <button class="btn ghost" id="btn-moment" disabled title="Ask for 15 seconds to discuss (once per player). Bid within the time or your team is out of this player · key T">⏱ Need a moment</button>
+      </div>
+      <div class="block-reason" id="block-reason"></div>
+      <div class="my-strip" id="my-strip"></div>
+    </div>
+
+    <!-- teams -->
+    <div class="panel teams-panel hud">
+      <div class="panel-title">Franchise tables</div>
+      <div id="teams-list" class="teams-list"></div>
+    </div>
+  </div>
+
+  <div class="panel bottom">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="log">Live feed</button>
+      <button class="tab" data-tab="mine">My squad</button>
+      <button class="tab" data-tab="upcoming">Upcoming in set</button>
+      <button class="tab" data-tab="sold">Sold</button>
+      <button class="tab" data-tab="unsold">Unsold</button>
+      <button class="tab" data-tab="all">All squads</button>
+    </div>
+    <div class="tab-body" id="tab-body"></div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="screen-results" class="screen">
+  <header class="screen-head">
+    <div>
+      <div class="eyebrow">Auction complete</div>
+      <h2>Final squads &amp; power rankings</h2>
+      <p class="sub">Strength is based on each team's best legal XI (max 4 overseas, at least 1 keeper and 5 bowling options), plus bench depth.</p>
+    </div>
+  </header>
+  <div id="results-body"></div>
+  <div class="home-actions">
+    <button class="btn ghost" id="btn-copy">Copy my squad</button>
+    <button class="btn primary" id="btn-restart">New auction</button>
+  </div>
+</section>
+
+<!-- ================= MODAL ================= -->
+<div class="modal-wrap" id="modal-wrap" hidden>
+  <div class="modal">
+    <h3 id="modal-title"></h3>
+    <div id="modal-body" class="modal-body"></div>
+    <div id="modal-actions" class="modal-actions"></div>
+  </div>
+</div>
+
+<template id="rules-tpl">
+  <div class="rules">
+    <h4>Official regulations used (IPL 2025–27 cycle, mega auction)</h4>
+    <ul>
+      <li><b>Auction purse:</b> ₹120 Cr per franchise. Retention costs are deducted from it.</li>
+      <li><b>Squad size:</b> minimum 18, maximum 25 players.</li>
+      <li><b>Overseas players:</b> maximum 8 in the squad, maximum 4 in a playing XI.</li>
+      <li><b>Retentions + RTM:</b> up to 6 in total, through retentions, Right to Match cards or both. Max 5 capped (Indian or overseas) and max 2 uncapped.</li>
+      <li><b>Retention slabs:</b> capped players ₹18 Cr, ₹14 Cr, ₹11 Cr, then ₹18 Cr and ₹14 Cr for the 4th and 5th. Uncapped players at least ₹4 Cr. The purse deduction is the agreed fees or the slab total, whichever is higher. That's why KKR, with ₹57 Cr of agreed fees, were left with ₹51 Cr instead of ₹63 Cr.</li>
+      <li><b>Uncapped status:</b> an Indian player who has not played international cricket (Test, ODI or T20I) in the 5 calendar years before the season, and has no BCCI central contract, counts as uncapped.</li>
+      <li><b>Base prices:</b> ₹2 Cr, ₹1.5 Cr, ₹1.25 Cr, ₹1 Cr, ₹75 L, ₹50 L, ₹40 L, ₹30 L.</li>
+      <li><b>Bid increments:</b> +₹5 L up to ₹1 Cr · +₹10 L from ₹1–2 Cr · +₹20 L from ₹2–3 Cr · +₹25 L above ₹3 Cr.</li>
+      <li><b>Right to Match:</b> when the hammer falls, the player's previous franchise may use an RTM card. The highest bidder then gets <i>one final raise</i>. The RTM team must match that final price to take the player. If there is no raise, the RTM team gets him at the hammer price.</li>
+      <li><b>Order of play:</b> marquee sets, then capped sets by role (Batters, All-rounders, Wicket-keepers, Fast bowlers, Spinners), then uncapped sets by role, in rotation. Players within a set come up in random order.</li>
+      <li><b>Sets:</b> the official 2025 list of 577 players in 79 sets: M1–M2, then BA/AL/WK/FA/SP (capped) and UBA/UAL/UWK/UFA/USP (uncapped) in rotation. Players come up in list order by set, in random order within a set.</li>
+      <li><b>Accelerated auction:</b> in the official format, players 1–116 go under the hammer in order. After that, franchises nominate the players they want from the rest of the list and from the unsold players, and only those come up. In "every player" mode all 577 come up, and unsold players can be nominated back.</li>
+      <li><b>Unsold:</b> if no franchise bids at the base price, the player goes unsold.</li>
+    </ul>
+    <h4>Game-only rules (not official)</h4>
+    <ul>
+      <li>A franchise can't place a bid that would leave it unable to complete an 18-player squad at ₹30 L each.</li>
+      <li>"Going once, going twice" is the countdown. Bid before the hammer falls.</li>
+      <li>Player skill ratings and base prices are game estimates. AI franchises bid based on squad needs, purse and rating.</li>
+      <li>The overseas mini-auction fee cap doesn't apply, because this is a mega auction.</li>
+    </ul>
+  </div>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/GammaCorrectionShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/avatars.js"></script>
+<script src="js/wikiphotos.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/clipsplit.js"></script>
+<script src="js/secrets.local.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/broadcast.js"></script>
+<script src="js/people-data.js"></script>
+<script src="js/people3d.js"></script>
+<script src="js/hall3d.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/multiplayer.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>

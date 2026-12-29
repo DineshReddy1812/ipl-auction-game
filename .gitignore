@@ -1,0 +1,11 @@
+# private: your Gemini API key — never commit
+js/secrets.local.js
+*.local.js
+
+# build / tool output
+tools/blender/out/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
