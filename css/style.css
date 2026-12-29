@@ -570,3 +570,15 @@ body[data-screen="screen-auction"]:not(.immersive) #appbar-status { display: non
   body.has3d:not(.immersive) #screen-auction .stage .my-strip b, body.has3d:not(.immersive) #screen-auction .stage .my-strip strong { font-size: 15px; }
   body.has3d:not(.immersive) #screen-auction .stage .block-reason:empty, body.has3d:not(.immersive) #screen-auction .stage .bb-call:empty { display: none; }
 }
+
+/* creator credit, bottom-right of the home screen */
+.made-by { position: fixed; right: 18px; bottom: 16px; z-index: 20; display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px 8px 14px; border-radius: 999px; background: #0b1028cc; border: 1px solid var(--line); backdrop-filter: blur(6px);
+  font-size: 13px; color: var(--muted); box-shadow: 0 6px 20px #0006; }
+.made-by b { color: var(--gold); font-weight: 700; letter-spacing: .02em; }
+.made-by a { display: inline-flex; width: 30px; height: 30px; border-radius: 50%; align-items: center; justify-content: center; color: #e8ecff; transition: transform .15s, background .15s, color .15s; }
+.made-by a svg { width: 18px; height: 18px; }
+.made-by a:hover { transform: translateY(-2px); }
+.made-by a[aria-label="Instagram"]:hover { background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7); color: #fff; }
+.made-by a[aria-label="LinkedIn"]:hover { background: #0a66c2; color: #fff; }
+@media (max-width: 600px) { .made-by { right: 10px; bottom: 10px; font-size: 12px; padding: 6px 10px; } }
