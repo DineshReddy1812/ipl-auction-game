@@ -3,7 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IPL Auction Game</title>
+<title>IPL Mega Auction Game – Going Once, Going Twice… SOLD!</title>
+<meta name="description" content="Raise your paddle in the IPL 2025 mega auction! Live bidding for 577 players in a 3D hall with a real auctioneer. Play solo or with friends, free.">
+<meta name="keywords" content="IPL auction game, IPL mega auction 2025, IPL auction simulator, cricket auction game, IPL 2025 players, online IPL auction with friends, IPL retention RTM">
+<meta name="author" content="Dinesh Reddy">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ipl-auction-game-dinesh.vercel.app/">
+<meta name="theme-color" content="#0b1028">
+<!-- icons -->
+<link rel="icon" href="assets/brand/icon-small.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/brand/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<!-- link previews (WhatsApp, Instagram, LinkedIn, Facebook, X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IPL Auction Game">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://ipl-auction-game-dinesh.vercel.app/">
+<meta property="og:title" content="IPL Mega Auction Game – Going Once, Going Twice… SOLD!">
+<meta property="og:description" content="Raise your paddle in the IPL 2025 mega auction! Live bidding for 577 players in a 3D hall with a real auctioneer. Play solo or with friends, free.">
+<meta property="og:image" content="https://ipl-auction-game-dinesh.vercel.app/assets/brand/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IPL Mega Auction Game: gold and blue auction emblem with a gavel and bid paddle, and the words Going once, going twice, sold">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IPL Mega Auction Game – Going Once, Going Twice… SOLD!">
+<meta name="twitter:description" content="Raise your paddle in the IPL 2025 mega auction! Live bidding for 577 players in a 3D hall with a real auctioneer. Play solo or with friends, free.">
+<meta name="twitter:image" content="https://ipl-auction-game-dinesh.vercel.app/assets/brand/og-image.png">
+<!-- structured data for search engines -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["VideoGame", "WebApplication"],
+  "name": "IPL Mega Auction Game 2025",
+  "alternateName": ["IPL Auction Game", "IPL Mega Auction Simulator"],
+  "url": "https://ipl-auction-game-dinesh.vercel.app/",
+  "image": "https://ipl-auction-game-dinesh.vercel.app/assets/brand/og-image.png",
+  "description": "A free browser game of the IPL 2025 mega auction: bid for all 577 players in a 3D auction hall, with the official rules, retentions and Right to Match. Play solo against 9 AI franchises or online with friends.",
+  "genre": ["Sports", "Simulation", "Strategy"],
+  "gamePlatform": "Web browser",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any (web browser)",
+  "playMode": ["SinglePlayer", "MultiPlayer"],
+  "inLanguage": "en-IN",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "author": {
+    "@type": "Person",
+    "name": "Dinesh Reddy",
+    "sameAs": ["https://www.instagram.com/imgdreddy18/", "https://www.linkedin.com/in/dinesh-reddy-12182004mdy"]
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -15,7 +67,7 @@
   <button class="icon-btn" id="btn-menu" aria-label="Open menu" title="Menu">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
   </button>
-  <div class="appbar-title"><span class="gavel-ico">🔨</span> IPL AUCTION <b>2025</b></div>
+  <div class="appbar-title"><img class="brand-logo" src="assets/brand/icon-small.svg" alt="" width="26" height="26"> IPL AUCTION <b>2025</b></div>
   <div class="appbar-status" id="appbar-status"></div>
   <button class="icon-btn" id="btn-fullscreen" aria-label="Full screen" title="Full screen (F)">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -316,7 +368,7 @@
 <script src="js/wikiphotos.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/clipsplit.js"></script>
-<script src="js/secrets.local.js"></script>
+<script>if (location.protocol === 'file:') document.write('<script src="js/secrets.local.js"><\/script>');</script>
 <script src="js/voice.js"></script>
 <script src="js/broadcast.js"></script>
 <script src="js/people-data.js"></script>

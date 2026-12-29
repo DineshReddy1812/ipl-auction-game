@@ -1,0 +1,8 @@
+# never upload your private Gemini key
+js/secrets.local.js
+*.local.js
+# not needed on the website
+tools/
+.git/
+.env*
+.vercel/

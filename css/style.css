@@ -582,3 +582,6 @@ body[data-screen="screen-auction"]:not(.immersive) #appbar-status { display: non
 .made-by a[aria-label="Instagram"]:hover { background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7); color: #fff; }
 .made-by a[aria-label="LinkedIn"]:hover { background: #0a66c2; color: #fff; }
 @media (max-width: 600px) { .made-by { right: 10px; bottom: 10px; font-size: 12px; padding: 6px 10px; } }
+
+/* brand logo in the app bar */
+.appbar-title .brand-logo { width: 28px; height: 28px; vertical-align: -7px; margin-right: 6px; }
